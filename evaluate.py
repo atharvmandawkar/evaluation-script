@@ -1,11 +1,7 @@
-import random
-import sys
+import requests, sys
 
-print("Evaluating Source Code...")
-print("Checking for syntax errors...")
-print("Checking for best practices...")
-
-score = random.randint(50, 100)
-
-print(f"Evaluation Score: {score}")
-sys.exit(score)
+try:
+    r = requests.get("http://localhost:5000/", timeout=5)
+    print("Evaluation Score: 90" if r.status_code == 200 else "Evaluation Score: 20")
+except:
+    print("Evaluation Score: 0")
